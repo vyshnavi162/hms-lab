@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 font-sans transition-colors duration-300;
+  }
+  .dark body {
+    @apply bg-black text-slate-100;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-glass rounded-2xl transition-all duration-300;
+  }
+  .dark .glass-card {
+    @apply bg-black/80 border-white/10 shadow-none;
+  }
+  
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-600 hover:bg-brand-50 hover:text-brand-600;
+  }
+  .dark .sidebar-link {
+    @apply text-slate-400 hover:bg-white/5 hover:text-brand-400;
+  }
+  
+  .sidebar-link.active {
+    @apply bg-brand-600 text-white shadow-lg shadow-brand-200 transition-all duration-300;
+  }
+  .dark .sidebar-link.active {
+    @apply bg-brand-600 text-white shadow-none;
+  }
+  
+  .status-badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors duration-300;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300;
+}
